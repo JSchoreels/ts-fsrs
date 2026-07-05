@@ -14,13 +14,15 @@ export const default_relearning_steps: readonly StepUnit[] = Object.freeze([
   '10m',
 ]) // Relearning->Relearning
 
-export const FSRSVersion: string = `v${version} using FSRS-6.0`
+export const FSRSVersion: string = `v${version} using FSRS-6/7`
 
-export const S_MIN = 0.001
+export const S_MIN = 0.0001
 export const S_MAX = 36500.0
 export const INIT_S_MAX = 100.0
 export const FSRS5_DEFAULT_DECAY = 0.5
 export const FSRS6_DEFAULT_DECAY = 0.1542
+export const FSRS7_PARAM_LEN = 34
+export const LEGACY_FSRS7_PREVIEW_PARAM_LEN = 35
 export const default_w = Object.freeze([
   0.212,
   1.2931,
@@ -43,6 +45,13 @@ export const default_w = Object.freeze([
   0.0912,
   0.0658,
   FSRS6_DEFAULT_DECAY,
+]) satisfies readonly number[]
+
+export const default_w_fsrs7 = Object.freeze([
+  0.1104, 2.2395, 3.9221, 11.7841, 6.1686, 0.6457, 3.6807, 1.9795, 0.0, 1.3826,
+  0.7024, 0.5999, 0.8146, 0.6398, 1.0, 1.3207, 0.6707, 3.8668, 0.4416, 0.0934,
+  1.8631, 0.6162, 1.0869, 0.1567, 0.0801, 0.2421, 0.9464, 0.1433, 0.7145, 0.0,
+  0.5667, 0.3734, 0.5333, 0.3048,
 ]) satisfies readonly number[]
 
 export const W17_W18_Ceiling = 2.0

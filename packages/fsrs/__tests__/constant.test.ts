@@ -4,7 +4,9 @@ import {
   default_maximum_interval,
   default_request_retention,
   default_w,
+  default_w_fsrs7,
   FSRS6_DEFAULT_DECAY,
+  FSRS7_PARAM_LEN,
   generatorParameters,
   W17_W18_Ceiling,
 } from 'ts-fsrs'
@@ -30,6 +32,15 @@ describe('default params', () => {
   })
   it('default_w ', () => {
     expect(params.w).toEqual(expected_w)
+  })
+  it('default_w_fsrs7 ', () => {
+    expect(default_w_fsrs7.length).toBe(FSRS7_PARAM_LEN)
+    expect(default_w_fsrs7).toEqual([
+      0.1104, 2.2395, 3.9221, 11.7841, 6.1686, 0.6457, 3.6807, 1.9795, 0.0,
+      1.3826, 0.7024, 0.5999, 0.8146, 0.6398, 1.0, 1.3207, 0.6707, 3.8668,
+      0.4416, 0.0934, 1.8631, 0.6162, 1.0869, 0.1567, 0.0801, 0.2421, 0.9464,
+      0.1433, 0.7145, 0.0, 0.5667, 0.3734, 0.5333, 0.3048,
+    ])
   })
   it('default_enable_fuzz ', () => {
     expect(params.enable_fuzz).toEqual(default_enable_fuzz)
